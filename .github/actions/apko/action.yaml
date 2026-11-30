@@ -40,7 +40,7 @@ runs:
     - if: ${{ inputs.publish == 'false' }}
       name: Build OCI image
       id: build
-      uses: chainguard-images/actions/apko-build@44c0fd6adff42de34884b93fae6114aa731bea6f # v1.0.40
+      uses: chainguard-images/actions/apko-build@edc551933ef2b49e50c15b002716f74e303108d2 # v1.0.41
       with:
         config: ${{ inputs.config }}
         tag: ${{ inputs.tag }}
