@@ -52,7 +52,7 @@ runs:
     - if: ${{ inputs.publish == 'true' }}
       name: Publish image
       id: publish
-      uses: chainguard-images/actions/apko-publish@44c0fd6adff42de34884b93fae6114aa731bea6f # v1.0.40
+      uses: chainguard-images/actions/apko-publish@edc551933ef2b49e50c15b002716f74e303108d2 # v1.0.41
       with:
         config: ${{ inputs.config }}
         tag: ${{ inputs.tag }}
