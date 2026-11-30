@@ -32,6 +32,15 @@ updates:
       prefix: "chore(actions)"
       include: "scope"
 
+  # Composite action in .github/actions/cosign/
+  - package-ecosystem: "github-actions"
+    directory: "/.github/actions/cosign"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(actions)"
+      include: "scope"
+
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:

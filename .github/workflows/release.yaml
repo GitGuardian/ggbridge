@@ -26,7 +26,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 
 
@@ -56,7 +56,7 @@ jobs:
           output-dir: ${{ github.workspace }}/packages
 
       - name: Upload packages
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages-${{ steps.github.outputs.arch }}
           path: ${{ github.workspace }}/packages/${{ steps.github.outputs.arch }}/
@@ -74,11 +74,11 @@ jobs:
     needs: [build-packages]
     runs-on: ubuntu-24.04
     steps:
-      - uses: imjasonh/setup-crane@v0.7
-      - uses: sigstore/cosign-installer@v3
+      - uses: imjasonh/setup-crane@feee3b6bb0d4c68370f256a4502498c9227e5c6b # v0.7
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 
 
@@ -87,7 +87,7 @@ jobs:
         uses: ./.github/actions/github
 
       - name: Login to GitHub registry
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         id: login-to-github
         with:
           registry: ghcr.io
@@ -95,7 +95,7 @@ jobs:
           password: ${{ github.token }}
 
       - name: Login to DockerHub registry
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         id: login-to-docker-hub
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
@@ -111,13 +111,13 @@ jobs:
           echo -n "$PUBLIC_KEY_BASE64" | base64 -d > ${{ github.workspace }}/packages/melange.rsa.pub
 
       - name: Download aarch64 packages
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: packages-aarch64
           path: ${{ github.workspace }}/packages/aarch64
 
       - name: Download x86_64 packages
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: packages-x86_64
           path: ${{ github.workspace }}/packages/x86_64
@@ -134,7 +134,7 @@ jobs:
 
       - name: Scan image
         id: scan
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: 'ghcr.io/${{ steps.github.outputs.repository }}:${{ steps.github.outputs.version }}${{ matrix.tag-suffix }}'
           cache-db: true
@@ -177,12 +177,12 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ github.event_name != 'schedule' }}
     steps:
-      - uses: azure/setup-helm@v5.1.0
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
           version: v4.2.3
 
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set GitHub vars
         id: github
