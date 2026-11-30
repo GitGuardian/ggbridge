@@ -5,5 +5,5 @@ on:
 
 jobs:
   call-org-workflow:
-    uses: GitGuardian/.github/.github/workflows/ggscout.yml@main
+    uses: GitGuardian/.github/.github/workflows/ggscout.yml@e14991d60f1e4483826ddf1825077cfa6dc511b0 # main
     secrets: inherit

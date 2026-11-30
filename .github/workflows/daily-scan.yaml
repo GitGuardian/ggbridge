@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 
 
@@ -29,7 +29,7 @@ jobs:
 
       - name: Get previous tag
         id: previous-tag
-        uses: "WyriHaximus/github-action-get-previous-tag@v2"
+        uses: "WyriHaximus/github-action-get-previous-tag@83f26fea93bc7efcbca2eb5591f5eaaf66b8f206" # v2.1.0
 
       - name: Format version
         id: version
@@ -46,7 +46,7 @@ jobs:
 
       - name: Scan image
         id: scan
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: 'ghcr.io/${{ steps.github.outputs.repository }}:${{ steps.version.outputs.version }}'
           cache-db: true
@@ -55,6 +55,6 @@ jobs:
           output-format: 'sarif'
 
       - name: Upload scan report
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: ${{ steps.scan.outputs.sarif }}
